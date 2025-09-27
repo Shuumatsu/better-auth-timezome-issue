@@ -16,7 +16,6 @@ const env = {
 	).split(","),
 };
 
-
 const pool = new Pool({
 	connectionString: env.DATABASE_URL,
 });
@@ -27,7 +26,7 @@ const dialect = new PostgresJSDialect({
 
 const auth = betterAuth({
 	// database: pool,
-	database: dialect,
+	database: pool,
 	secret: env.BETTER_AUTH_SECRET,
 	baseURL: env.SERVER_URL,
 	basePath: "/auth",
